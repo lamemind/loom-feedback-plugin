@@ -1,0 +1,5 @@
+{
+  "name": "loom-feedback",
+  "description": "Change requests: the contract injected at session start, the skill that writes a change request, and the blocking signal",
+  "version": "0.1.0"
+}

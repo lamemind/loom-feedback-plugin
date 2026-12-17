@@ -2,7 +2,7 @@
 
 > Stato e requisiti rinviati: cappello privato loom-works · `architecture/requirements/loom-feedback.md` — un limite del plugin si registra lì.
 
-Il plugin feedback della famiglia loom. Con il plugin, la session che lavora in un progetto consegna come change request ciò che non può decidere dentro il lavoro in corso: un difetto fuori scope, un rischio, un residuo, una cosa lasciata com'era, una correzione eseguita di propria iniziativa, una nozione che deve durare oltre il lavoro, le decisioni e le lesson learned di un lavoro chiuso. Quando il lavoro non può procedere, la session emette il segnale di blocco.
+Il plugin feedback della famiglia loom. Con il plugin, la session che lavora in un progetto consegna come change request ciò che non può decidere dentro il lavoro in corso: un difetto fuori scope, un rischio, un residuo, un fatto di impatto non stimato che potrebbe riguardare altro lavoro, una cosa lasciata com'era, una correzione eseguita di propria iniziativa, una nozione che deve durare oltre il lavoro, le decisioni e le lesson learned di un lavoro chiuso. Quando il lavoro non può procedere, la session emette il segnale di blocco.
 
 ## Installazione
 

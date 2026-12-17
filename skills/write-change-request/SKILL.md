@@ -13,6 +13,10 @@ La cartella delle change request è quella che il contratto delle change request
 
 ## Una change request nuova
 
+### Una sola decisione per file
+
+In ogni change request poni una sola question. Quando chi decide può rispondere a una question e lasciare aperta l'altra, scrivi due change request: in ciascuna valuta `blocking` per la sola question che contiene, e riporta in `## Description` il path dell'altra.
+
 ### Il nome del file
 
 Il file si chiama `<cartella>/<AAAA-MM-GG>-<slug>.md`, con la data di oggi e uno slug breve in inglese, in minuscolo, con le parole separate da trattini. Lo slug identifica la change request anche senza la data, quindi non deve comparire in nessun altro file della cartella:
@@ -47,6 +51,12 @@ decided-by:
 ## Impact
 
 <che cosa succede se nessuno decide, e che cosa cambia con ciascuna scelta possibile>
+```
+
+Quando non sai stimare l'impatto, non inventarlo: la sezione `## Impact` comincia con questa formula, che resta in italiano in ogni progetto:
+
+```markdown
+Impatto non stimato. Per stimarlo serve: <che cosa>
 ```
 
 - `status` vale `open`. Vale `closed` solo per una correzione che hai già eseguito di tua iniziativa: in quel caso `decided-by` vale `session`, e il file contiene anche la sezione `## Outcome`, con la correzione eseguita

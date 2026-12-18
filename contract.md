@@ -1,6 +1,6 @@
 ## Change request
 
-Durante il lavoro emergono fatti che non puoi decidere dentro il lavoro in corso. Consegna ciascuno come change request: un file per ogni decisione da prendere, nella cartella `architecture/change-requests/` alla root del progetto. Chi governa l'architettura decide le change request dopo la fine di questa conversazione, quindi un fatto che non diventa una change request si perde.
+Durante il lavoro emergono fatti che non puoi decidere dentro il lavoro in corso. Consegna ciascuno come change request: un file per ogni decisione da prendere, nella cartella `architecture/change-requests/` alla root del progetto. Chi governa l'architettura decide le change request dopo la fine di questa conversazione, quindi un fatto che non diventa una change request si perde. Questo contratto non viene iniettato ai subagent.
 
 ### Quando scrivi una change request
 

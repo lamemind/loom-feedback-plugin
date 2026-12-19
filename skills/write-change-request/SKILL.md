@@ -93,7 +93,7 @@ La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. Le etichette 
 
 **Azioni riservate all'umano**: <le azioni della soluzione che il contratto del triage riserva all'umano, oppure «nessuna»>
 
-**Informazioni mancanti**: <che cosa servirebbe per stimare un impatto non stimato, oppure «nessuna»>
+**Informazioni mancanti**: <che cosa servirebbe per stimare l'impatto o per provare la soluzione, oppure «nessuna»>
 ```
 
 ## La chiusura con la decisione ricevuta

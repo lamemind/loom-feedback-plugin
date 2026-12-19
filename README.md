@@ -32,7 +32,7 @@ La forma del file è descritta in `skills/write-change-request/SKILL.md`, che è
 | `session` | l'id della session che ha scritto la change request |
 | `decided-by` | vuoto finché la change request è aperta, poi `human`, `delegate` o `session` |
 
-Il corpo contiene le sezioni `## Description`, `## Reason` e `## Impact`, e alla chiusura la sezione `## Outcome`. Chi legge le change request, come cockpit, legge questo formato per significato, senza importare codice del plugin.
+Il corpo contiene le sezioni `## Description`, `## Reason` e `## Impact`, e alla chiusura la sezione `## Outcome`. Una change request esaminata dal triage riporta anche cinque field, da `triage-status` a `triage-review`, e la sezione `## Proposal` con la soluzione proposta. Chi legge le change request, come cockpit, legge questo formato per significato, senza importare codice del plugin.
 
 ## Il segnale di blocco
 

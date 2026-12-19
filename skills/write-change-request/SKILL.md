@@ -1,6 +1,6 @@
 ---
 name: write-change-request
-description: Scrive una change request nella cartella che il contratto delle change request indica, oppure chiude una change request con l'outcome della decisione ricevuta, e committa il solo file. Usa quando il contratto delle change request chiede di consegnare un fatto, e quando in conversazione arriva la decisione su una change request che hai scritto.
+description: Scrive una change request nella cartella che il contratto delle change request indica, oppure chiude una change request con l'outcome della decisione ricevuta, e committa il solo file. Usa quando il contratto delle change request chiede di consegnare un fatto, e quando in conversazione arriva la decisione su una change request che hai scritto o che hai esaminato nel triage.
 allowed-tools: Bash, Read, Write, Edit, Glob
 ---
 
@@ -66,15 +66,49 @@ Impatto non stimato. Per stimarlo serve: <che cosa>
 - `decided-by` resta vuoto finché la change request è aperta
 - il titolo e le sezioni sono scritti nella lingua del progetto, e i nomi delle chiavi e delle sezioni restano in inglese
 
+## I field e la proposta del triage
+
+Una conversazione di triage esamina una change request aperta e ne propone la soluzione. I field di questa sezione e la sezione `## Proposal` vengono scritti dal comando del triage: non aggiungerli a una change request nuova.
+
+| Field | Valore |
+| --- | --- |
+| `triage-status` | `proposed` quando la soluzione aspetta la risposta dell'umano, e la change request resta `open`. `applied` quando il triage ha già eseguito la soluzione entro la delega dell'umano: la change request è `closed`, e `decided-by` vale `delegate` |
+| `triage-case-type` | il tipo di caso, scelto dalla lista che la delega contiene |
+| `triage-confidence` | la confidenza del triage nella proposta, un numero da 0 a 1 con il punto decimale, per esempio `0.85` |
+| `triage-session` | l'id della conversazione di triage, che l'umano riprende per rispondere |
+| `triage-review` | la risposta dell'umano alla proposta: `approved`, `corrected` o `rejected`. Il field viene aggiunto alla chiusura |
+
+La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. Le etichette in grassetto restano in italiano in ogni progetto, perché le scrive il comando:
+
+```markdown
+## Proposal
+
+**Esito**: <`archive`, `architecture-object`, `task` oppure `correction`>
+
+<la soluzione, con i file, i testi e i comandi che servono a eseguirla>
+
+**Motivo**: <perché questa soluzione, con le evidenze raccolte nel repo>
+
+**Differenza dalla change request**: <in che cosa la soluzione è diversa da quelle che la change request elenca, oppure «nessuna»>
+
+**Azioni riservate all'umano**: <le azioni della soluzione che il contratto del triage riserva all'umano, oppure «nessuna»>
+
+**Informazioni mancanti**: <che cosa servirebbe per stimare un impatto non stimato, oppure «nessuna»>
+```
+
 ## La chiusura con la decisione ricevuta
 
-Quando ricevi la decisione su una change request che hai scritto, prima esegui la decisione, poi modifica la change request:
+Quando ricevi la decisione su una change request che hai scritto, o che hai esaminato come conversazione di triage, prima esegui la decisione, poi modifica la change request:
 
 - `status` diventa `closed`
 - `decided-by` vale `human` quando la decisione arriva dall'umano, `delegate` quando arriva da chi decide su delega dell'umano, e `session` quando la decisione è tua
 - in fondo al file aggiungi la sezione `## Outcome`, con la decisione e con ciò che hai eseguito per applicarla. Una decisione presa su delega riporta nell'outcome chi l'ha presa e le parole della delega, se il messaggio le contiene
+- `triage-review` viene aggiunto soltanto dalla conversazione di triage che ha scritto la proposta:
+  - `approved` quando l'umano ha inviato il messaggio di approvazione stabilito dal contratto del triage, e la soluzione eseguita è quella proposta
+  - `corrected` quando la soluzione eseguita è quella proposta con una modifica, chiesta dall'umano o resa necessaria dalla verifica
+  - `rejected` quando l'umano ha respinto la proposta e ha deciso diversamente
 
-Le altre chiavi e le altre sezioni non cambiano.
+Le altre chiavi e le altre sezioni non cambiano. Anche `## Proposal` resta com'era, perché l'umano la confronta con l'outcome.
 
 ## Il commit
 

@@ -63,16 +63,21 @@ Impatto non stimato. Per stimarlo serve: <che cosa>
 - `blocking` vale `no`, oppure nomina il lavoro che non può procedere o chiudersi finché qualcuno non decide, per esempio la task e l'unità di lavoro
 - `origin` riporta il progetto, la task e l'unità di lavoro in cui il fatto è emerso. Un campo che non esiste nel lavoro in corso vale `-`
 - `session` è l'id della session, che leggi dalla variabile d'ambiente `CLAUDE_CODE_SESSION_ID`
-- `decided-by` resta vuoto finché la change request è aperta
+- `decided-by` resta vuoto finché la change request non è chiusa
 - il titolo e le sezioni sono scritti nella lingua del progetto, e i nomi delle chiavi e delle sezioni restano in inglese
 
 ## I field e la proposta del triage
 
 Una conversazione di triage esamina una change request aperta e ne propone la soluzione. I field di questa sezione e la sezione `## Proposal` vengono scritti dal comando del triage: non aggiungerli a una change request nuova.
 
+Il comando del triage scrive anche `status`, che ha tre valori:
+
+- `open`: la change request aspetta il triage
+- `proposed`: la soluzione proposta dal triage aspetta la risposta dell'umano
+- `closed`: la decisione è stata eseguita. Quando il triage ha applicato la soluzione entro la delega dell'umano, `decided-by` vale `delegate`
+
 | Field | Valore |
 | --- | --- |
-| `triage-status` | `proposed` quando la soluzione aspetta la risposta dell'umano, e la change request resta `open`. `applied` quando il triage ha già eseguito la soluzione entro la delega dell'umano: la change request è `closed`, e `decided-by` vale `delegate` |
 | `triage-case-type` | il tipo di caso, scelto dalla lista che la delega contiene |
 | `triage-confidence` | la confidenza del triage nella proposta, un numero da 0 a 1 con il punto decimale, per esempio `0.85` |
 | `triage-session` | l'id della conversazione di triage, che l'umano riprende per rispondere |
@@ -100,7 +105,7 @@ La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. L'umano vi le
 **Evidenze, alternative e dubbi**: nel messaggio «Esame della change request» della conversazione `triage-session`
 ```
 
-Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che chiudeva la change request, la proposta resta `proposed` e termina con l'etichetta `**Applicazione non riuscita**`, seguita dal motivo del rifiuto.
+Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che chiudeva la change request, la change request resta `proposed`, e la proposta termina con l'etichetta `**Applicazione non riuscita**`, seguita dal motivo del rifiuto.
 
 ## La chiusura con la decisione ricevuta
 

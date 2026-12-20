@@ -26,13 +26,13 @@ La forma del file è descritta in `skills/write-change-request/SKILL.md`, che è
 
 | Chiave | Valore |
 | --- | --- |
-| `status` | `open`, oppure `closed` dopo la decisione |
+| `status` | `open`, `proposed` quando la soluzione del triage aspetta la risposta dell'umano, oppure `closed` dopo la decisione |
 | `blocking` | `no`, oppure il lavoro che non può procedere |
 | `origin` | il progetto, la task e l'unità di lavoro in cui il fatto è emerso |
 | `session` | l'id della session che ha scritto la change request |
-| `decided-by` | vuoto finché la change request è aperta, poi `human`, `delegate` o `session` |
+| `decided-by` | vuoto finché la change request non è chiusa, poi `human`, `delegate` o `session` |
 
-Il corpo contiene le sezioni `## Description`, `## Reason` e `## Impact`, e alla chiusura la sezione `## Outcome`. Una change request esaminata dal triage riporta anche cinque field, da `triage-status` a `triage-review`, e la sezione `## Proposal` con la soluzione proposta. Chi legge le change request, come cockpit, legge questo formato per significato, senza importare codice del plugin.
+Il corpo contiene le sezioni `## Description`, `## Reason` e `## Impact`, e alla chiusura la sezione `## Outcome`. Una change request esaminata dal triage riporta anche quattro field, da `triage-case-type` a `triage-review`, e la sezione `## Proposal` con la soluzione proposta. Chi legge le change request, come cockpit, legge questo formato per significato, senza importare codice del plugin.
 
 ## Il segnale di blocco
 

@@ -97,7 +97,7 @@ La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. L'umano vi le
 
 **Azioni riservate all'umano**: <le azioni della soluzione che il contratto del triage riserva all'umano, oppure «nessuna»>
 
-**Evidenze, alternative e dubbi**: nell'ultimo messaggio del triage, nella conversazione `triage-session`
+**Evidenze, alternative e dubbi**: nel messaggio «Esame della change request» della conversazione `triage-session`
 ```
 
 Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che chiudeva la change request, la proposta resta `proposed` e termina con l'etichetta `**Applicazione non riuscita**`, seguita dal motivo del rifiuto.

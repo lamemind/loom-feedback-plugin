@@ -96,6 +96,8 @@ La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. Le etichette 
 **Informazioni mancanti**: <che cosa servirebbe per stimare l'impatto o per provare la soluzione, oppure «nessuna»>
 ```
 
+Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che chiudeva la change request, la proposta resta `proposed` e termina con l'etichetta `**Applicazione non riuscita**`, seguita dal motivo del rifiuto.
+
 ## La chiusura con la decisione ricevuta
 
 Quando ricevi la decisione su una change request che hai scritto, o che hai esaminato come conversazione di triage, prima esegui la decisione, poi modifica la change request:

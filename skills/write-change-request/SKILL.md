@@ -78,22 +78,26 @@ Una conversazione di triage esamina una change request aperta e ne propone la so
 | `triage-session` | l'id della conversazione di triage, che l'umano riprende per rispondere |
 | `triage-review` | la risposta dell'umano alla proposta: `approved`, `corrected` o `rejected`. Il field viene aggiunto alla chiusura |
 
-La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. Le etichette in grassetto restano in italiano in ogni progetto, perché le scrive il comando:
+La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. L'umano vi legge ciò che serve a decidere e a eseguire la soluzione. Il triage scrive le evidenze, le alternative scartate, i dubbi e gli altri fatti trovati soltanto nella propria conversazione. Le etichette in grassetto restano in italiano in ogni progetto, perché le scrive il comando:
 
 ```markdown
 ## Proposal
 
 **Esito**: <`archive`, `architecture-object`, `task` oppure `correction`>
 
-<la soluzione, con i file, i testi e i comandi che servono a eseguirla>
+**Sintesi**: <due frasi: che cosa cambia, e perché>
 
-**Motivo**: <perché questa soluzione, con le evidenze raccolte nel repo>
+**Soluzione**:
 
-**Differenza dalla change request**: <in che cosa la soluzione è diversa da quelle che la change request elenca, oppure «nessuna»>
+<i passi da eseguire, con i file, i comandi e le prove>
+
+**Testi da scrivere**:
+
+<i testi pronti da copiare, ciascuno dopo il path del suo file. L'etichetta manca quando la soluzione non ne contiene>
 
 **Azioni riservate all'umano**: <le azioni della soluzione che il contratto del triage riserva all'umano, oppure «nessuna»>
 
-**Informazioni mancanti**: <che cosa servirebbe per stimare l'impatto o per provare la soluzione, oppure «nessuna»>
+**Evidenze, alternative e dubbi**: nell'ultimo messaggio del triage, nella conversazione `triage-session`
 ```
 
 Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che chiudeva la change request, la proposta resta `proposed` e termina con l'etichetta `**Applicazione non riuscita**`, seguita dal motivo del rifiuto.

@@ -114,7 +114,7 @@ Quando ricevi la decisione su una change request che hai scritto, o che hai esam
 - `status` diventa `closed`
 - `decided-by` vale `human` quando la decisione arriva dall'umano, `delegate` quando arriva da chi decide su delega dell'umano, e `session` quando la decisione è tua
 - in fondo al file aggiungi la sezione `## Outcome`, con la decisione e con ciò che hai eseguito per applicarla. Una decisione presa su delega riporta nell'outcome chi l'ha presa e le parole della delega, se il messaggio le contiene
-- `triage-review` viene aggiunto soltanto dalla conversazione di triage che ha scritto la proposta:
+- `triage-review` viene aggiunto soltanto dalla conversazione di triage che ha scritto la proposta, oppure dal comando del triage quando l'umano chiude la change request senza la conversazione:
   - `approved` quando l'umano ha inviato il messaggio di approvazione stabilito dal contratto del triage, e la soluzione eseguita è quella proposta
   - `corrected` quando la soluzione eseguita è quella proposta con una modifica, chiesta dall'umano o resa necessaria dalla verifica
   - `rejected` quando l'umano ha respinto la proposta e ha deciso diversamente

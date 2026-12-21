@@ -30,4 +30,4 @@ Per ogni altra change request non chiedere una decisione: nel testo finale ripor
 
 ### La decisione ricevuta
 
-Quando ricevi la decisione su una change request che hai scritto, esegui la decisione, poi chiudi la change request con la skill `write-change-request`.
+Quando ricevi la decisione su una change request, esegui la decisione, poi chiudi la change request con la skill `write-change-request`.

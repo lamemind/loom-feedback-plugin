@@ -1,6 +1,6 @@
 ---
 name: write-change-request
-description: Scrive una change request nella cartella che il contratto delle change request indica, oppure chiude una change request con l'outcome della decisione ricevuta, e committa il solo file. Usa quando il contratto delle change request chiede di consegnare un fatto, e quando in conversazione arriva la decisione su una change request che hai scritto o che hai esaminato nel triage.
+description: Scrive una change request nella cartella che il contratto delle change request indica, oppure chiude una change request con l'outcome della decisione ricevuta, e committa il solo file. Usa quando devi consegnare un fatto in un caso previsto dal contratto delle change request, e quando in conversazione ricevi la decisione su una change request.
 allowed-tools: Bash, Read, Write, Edit, Glob
 ---
 
@@ -109,7 +109,7 @@ Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che ch
 
 ## La chiusura con la decisione ricevuta
 
-Quando ricevi la decisione su una change request che hai scritto, o che hai esaminato come conversazione di triage, prima esegui la decisione, poi modifica la change request:
+Quando ricevi la decisione su una change request, prima esegui la decisione, poi modifica la change request:
 
 - `status` diventa `closed`
 - `decided-by` vale `human` quando la decisione arriva dall'umano, `delegate` quando arriva da chi decide su delega dell'umano, e `session` quando la decisione è tua
@@ -120,6 +120,8 @@ Quando ricevi la decisione su una change request che hai scritto, o che hai esam
   - `rejected` quando l'umano ha respinto la proposta e ha deciso diversamente
 
 Le altre chiavi e le altre sezioni non cambiano. Anche `## Proposal` resta com'era, perché l'umano la confronta con l'outcome.
+
+Una change request già `closed`, per esempio chiusa da cockpit, non viene modificata.
 
 ## Il commit
 

@@ -62,7 +62,9 @@ decided-by:
 Quando non sai stimare l'impatto, non inventarlo: la sezione `## Impact` comincia con questa formula, che resta in italiano in ogni progetto:
 
 ```markdown
-Impatto non stimato. Per stimarlo serve: <che cosa>
+Impatto non stimato. Per stimarlo serve:
+
+- <che cosa>
 ```
 
 - `status` vale `open`. Vale `closed` solo per una correzione che hai già eseguito di tua iniziativa: in quel caso `decided-by` vale `session`, e il file contiene anche la sezione `## Outcome`, con la correzione eseguita

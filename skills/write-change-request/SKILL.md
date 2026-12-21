@@ -13,6 +13,12 @@ La cartella delle change request è quella che il contratto delle change request
 
 ## Una change request nuova
 
+### Che cosa non è una change request
+
+- **una propagazione**: la pubblicazione, la build o l'installazione di un cambiamento già deciso è una conseguenza del cambiamento, non un cambiamento
+- **un oggetto di `architecture/` reso obsoleto dalla decisione che stai eseguendo**: lo aggiorni prima di chiudere la change request, come descrive §La chiusura con la decisione ricevuta
+- **l'estensione di una regola ad altri casi**, quando nessun caso esiste davvero oppure quando il caso non può causare un danno
+
 ### Una sola decisione per file
 
 In ogni change request poni una sola question. Quando chi decide può rispondere a una question e lasciare aperta l'altra, scrivi due change request: in ciascuna valuta `blocking` per la sola question che contiene, e riporta in `## Description` il path dell'altra.
@@ -109,11 +115,11 @@ Quando la delega ammetteva la soluzione ma il repo ha rifiutato il commit che ch
 
 ## La chiusura con la decisione ricevuta
 
-Quando ricevi la decisione su una change request, prima esegui la decisione, poi modifica la change request:
+Quando ricevi la decisione su una change request, prima esegui la decisione e aggiorna gli oggetti di `architecture/` che la decisione rende obsoleti, poi modifica la change request. La decisione vale come direttiva per scrivere in quegli oggetti:
 
 - `status` diventa `closed`
 - `decided-by` vale `human` quando la decisione arriva dall'umano, `delegate` quando arriva da chi decide su delega dell'umano, e `session` quando la decisione è tua
-- in fondo al file aggiungi la sezione `## Outcome`, con la decisione e con ciò che hai eseguito per applicarla. Una decisione presa su delega riporta nell'outcome chi l'ha presa e le parole della delega, se il messaggio le contiene
+- in fondo al file aggiungi la sezione `## Outcome`, con la decisione e con ciò che hai eseguito per applicarla, compresi gli oggetti aggiornati e le propagazioni non ancora eseguite. Una decisione presa su delega riporta nell'outcome chi l'ha presa e le parole della delega, se il messaggio le contiene
 - `triage-review` viene aggiunto soltanto dalla conversazione di triage che ha scritto la proposta, oppure dal comando del triage quando l'umano chiude la change request senza la conversazione:
   - `approved` quando l'umano ha inviato il messaggio di approvazione stabilito dal contratto del triage, e la soluzione eseguita è quella proposta
   - `corrected` quando la soluzione eseguita è quella proposta con una modifica, chiesta dall'umano o resa necessaria dalla verifica

@@ -88,8 +88,12 @@ Il comando del triage scrive anche `status`, che ha tre valori:
 | --- | --- |
 | `triage-case-type` | il tipo di caso, scelto dalla lista che la delega contiene |
 | `triage-confidence` | la confidenza del triage nella proposta, un numero da 0 a 1 con il punto decimale, per esempio `0.85` |
+| `triage-theme` | il tema, cioè la feature che la change request riguarda, nella forma `<progetto>/<feature>`, dove la feature è un file di `architecture/requirements/` senza `.md`. Vale `none` quando non ne riguarda nessuna |
+| `triage-when` | il momento in cui serve la decisione dell'umano: `now`, `before-launch`, `next-work` o `human-choice`. Dopo `before-launch` seguono i passi aperti della roadmap, nella forma `<progetto>/<numero>` e separati da una virgola, per esempio `before-launch notes/3, notes/12` |
 | `triage-session` | l'id della conversazione di triage, che l'umano riprende per rispondere |
 | `triage-review` | la risposta dell'umano alla proposta: `approved`, `corrected` o `rejected`. Il field viene aggiunto alla chiusura |
+
+`triage-theme` e `triage-when` vengono scritti una volta sola, con la proposta: non modificarli quando cambia la roadmap, e nemmeno alla chiusura.
 
 La sezione `## Proposal` segue `## Impact` e precede `## Outcome`. L'umano vi legge ciò che serve a decidere e a eseguire la soluzione. Il triage scrive le evidenze, le alternative scartate, i dubbi e gli altri fatti trovati soltanto nella propria conversazione. Le etichette in grassetto restano in italiano in ogni progetto, perché le scrive il comando:
 
